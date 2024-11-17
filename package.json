@@ -4,15 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
-    "dev:server": "kill-port 5000 && nodemon --watch src/server --watch src/models --watch src/types --ext ts,js --exec tsx src/server/index.ts",
-    "dev:all": "concurrently \"npm run dev\" \"npm run dev:server\"",
-    "build": "tsc && vite build",
+    "dev": "node init && vite --host",
+    "dev:server": "node init && kill-port 5000 && nodemon --watch src/server --watch src/models --watch src/types --ext ts,js --exec tsx src/server/index.ts",
+    "dev:all": "node init && concurrently \"npm run dev\" \"npm run dev:server\"",
+    "build": "node init && tsc && vite build",
     "vercel-build": "npm run build",
     "lint": "eslint .",
     "preview": "vite preview",
     "seed": "cross-env NODE_ENV=development MONGO_URI=\"your-mongo-uri\" TS_NODE_PROJECT=tsconfig.seed.json node --loader ts-node/esm src/config/seedData.ts",
-    "start": "node dist/server/index.js"
+    "start": "node init && node dist/server/index.js"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
